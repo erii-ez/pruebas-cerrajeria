@@ -1,0 +1,78 @@
+﻿Seguridad perimetral y autenticacion - 2026-12-02 11:46:23 - https://backend-cerrajeria.onrender.com
+[PER-01] Comunicacion HTTPS
+    Esperado: La app usa HTTPS (conexion cifrada)
+    Real: Base: https://backend-cerrajeria.onrender.com; /health -> HTTP 200
+    Estado: SUPERADA
+[PER-02] Certificado SSL/TLS valido y vigente
+    Esperado: Certificado valido y vigente
+    Real: Sujeto CN=onrender.com; emisor CN=WE1, O=Google Trust Services, C=US; vigente del 2026-11-19 al 2027-02-17; protocolo Tls12
+    Estado: SUPERADA
+[PER-03] Redireccion de HTTP a HTTPS
+    Esperado: 301/308 (no permite transmision insegura)
+    Real: GET por HTTP -> codigo 301
+    Estado: SUPERADA
+[PER-04] Datos sensibles en respuestas de la API
+    Esperado: No exponer contrasenas ni tokens
+    Real: Busqueda de contrasenas, tokens y claves en las respuestas: no se encontro. Nota: la API si devuelve nombre, telefono y ubicaciones sin credenciales (ver PER-B)
+    Estado: SUPERADA
+[PER-05] Errores de conexion (red desconectada)
+    Esperado: La app informa el error sin revelar datos internos
+    Real: Prueba manual en el emulador (red desactivada): adjunta la captura
+    Estado: NO EJECUTADA
+[PER-A1] Validacion de puertos expuestos
+    Esperado: Solo 80 (redireccion) y 443 (HTTPS)
+    Real: Puertos abiertos de 21,22,23,80,443,3000,3306,5432,8080: 80,443,8080
+    Estado: VULNERABLE
+[PER-B1] Recurso protegido sin iniciar sesion
+    Esperado: 401/403
+    Real: HTTP 200: devolvio nombre y telefono sin credenciales
+    Estado: VULNERABLE
+[PER-B2] Solicitud con token invalido
+    Esperado: 401
+    Real: HTTP 200: el servidor ignora el encabezado Authorization
+    Estado: VULNERABLE
+[PER-B3] Solicitud con token expirado
+    Esperado: 401
+    Real: HTTP 200: el servidor no verifica la expiracion
+    Estado: VULNERABLE
+[PER-B4] Un usuario modifica los datos de otro
+    Esperado: 401/403 y datos sin cambios
+    Real: POST HTTP 200; telefono del usuario A tras la prueba: 4429999999
+    Estado: VULNERABLE
+[PER-B5] Un usuario consulta informacion de otros (listado global)
+    Esperado: 401/403
+    Real: HTTP 200: 20 solicitudes de varios clientes (con ubicacion)
+    Estado: VULNERABLE
+[PER-B6] Codigos HTTP apropiados
+    Esperado: 404 recurso inexistente, 400 datos invalidos, 401/403 sin acceso
+    Real: Inexistente -> 404; datos vacios -> 400; 401/403 nunca se devuelven (no hay autenticacion)
+    Estado: DEBILIDAD
+[PER-C1] Campos vacios
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[PER-C2] Inyeccion SQL en clienteId
+    Esperado: 400 (rechazo)
+    Real: HTTP 400
+    Estado: SUPERADA
+[PER-C3] Caracteres especiales (HTML/script) en el nombre
+    Esperado: 400 o contenido sanitizado
+    Real: HTTP 400: el nombre con etiquetas se acepto tal cual
+    Estado: SUPERADA
+[PER-C4] Recorrido de directorios en la ruta
+    Esperado: 400/404 sin error 500
+    Real: HTTP 400
+    Estado: SUPERADA
+[PER-C5] Formatos incorrectos (texto en lugar de numeros y fecha)
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[PER-C6] Errores sin informacion interna (JSON mal formado)
+    Esperado: 400 con mensaje generico
+    Real: HTTP 400; fuga de informacion interna: False
+    Estado: SUPERADA
+[PER-C7] Cadena muy larga (5000 caracteres)
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+

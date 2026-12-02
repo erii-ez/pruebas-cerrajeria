@@ -1,0 +1,213 @@
+﻿Pruebas adicionales - 2026-12-02 12:26:31 - https://backend-cerrajeria.onrender.com
+[CN-28] Primera respuesta (arranque en frio de Render)
+    Esperado: Menos de 15 s (timeout del reloj)
+    Real: 392 ms (solo es significativo si el servidor estaba dormido)
+    Estado: SUPERADA
+[CN-27] Disponibilidad de /health (3 consultas)
+    Esperado: 200 estable
+    Real: Codigos: 200, 200, 200
+    Estado: SUPERADA
+[CN-01] Cliente valido: alta y lectura integra (TC-02 a TC-04)
+    Esperado: 2xx y los mismos datos al consultar
+    Real: POST ; GET 404; integro: False
+    Estado: DEBILIDAD
+[CN-11b] Cuerpo vacio
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-11c] Content-Type text/plain con JSON valido
+    Esperado: 400/415 (no procesa tipos inesperados)
+    Real: HTTP 0
+    Estado: DEBILIDAD
+[CN-12] Campos adicionales (admin, id) ignorados
+    Esperado: Se ignoran y no se guardan
+    Real: POST 201; el campo admin aparece al consultar: False
+    Estado: SUPERADA
+[CN-14a] Latitud 90.0001
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-14b] Latitud -90.0001
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-15a] Longitud 180.0001
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-15b] Longitud -180.0001
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-16a] Latitud como texto
+    Esperado: 400 o conversion documentada
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-16b] Latitud null
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-16c] Latitud 1e309
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-17a] Hora con mes 13 y hora 25
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-17b] Hora en texto libre
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-17c] Hora vacia
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-19a] solicitudId no UUID
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-19b] solicitudId vacio
+    Esperado: 400
+    Real: HTTP 400
+    Estado: SUPERADA
+[CN-19c] solicitudId omitido
+    Esperado: 400 (o el servidor lo genera: documenta)
+    Real: HTTP 201
+    Estado: INFO
+[CN-22a] Cliente inexistente
+    Esperado: 404
+    Real: HTTP 404
+    Estado: SUPERADA
+[CN-22b] Solicitud inexistente
+    Esperado: 404
+    Real: HTTP 404
+    Estado: SUPERADA
+[CN-22c] Solicitud de cliente no registrado (REQ-ROL-01)
+    Esperado: 404 o 400
+    Real: HTTP 404
+    Estado: SUPERADA
+[CN-13] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-14c] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-15c] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-18] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-20] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-21] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[CN-26] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[SX-06] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[SX-14] Requiere enviar solicitudes validas
+    Esperado: -
+    Real: Usa -PermitirEnvios (envia mensajes reales)
+    Estado: NO EJECUTADA
+[SX-01a] Certificado TLS
+    Esperado: Vigente y de una autoridad confiable
+    Real: Emisor: CN=WE1, O=Google Trust Services, C=US; vence en 77 dias; cadena confiable: True; protocolo: Tls13
+    Estado: SUPERADA
+[SX-01b] TLS 1.1 rechazado
+    Esperado: El servidor rechaza TLS 1.1
+    Real: Conexion rechazada (tambien puede deberse a que tu equipo ya no permite TLS 1.1)
+    Estado: SUPERADA
+[SX-02] Cabeceras de seguridad (helmet)
+    Esperado: HSTS, nosniff y sin X-Powered-By
+    Real: Cabeceras correctas
+    Estado: SUPERADA
+[SX-03] CORS con origen ajeno (incluye cabecera Authorization, AU-23)
+    Esperado: Sin Access-Control-Allow-Origin para origenes ajenos
+    Real: HTTP 403; Allow-Origin: 
+    Estado: SUPERADA
+[SX-04] Metodos HTTP no previstos (TRACE, PUT, DELETE, PATCH)
+    Esperado: 404/405 y sin cambios
+    Real: Todos respondieron 4xx
+    Estado: SUPERADA
+[SX-05] Identificadores predecibles
+    Esperado: Ninguno adivinable (CL- + UUID v4)
+    Real: Ningun identificador adivinable respondio 200
+    Estado: SUPERADA
+[SX-08] Inyeccion SQL en el cuerpo y la URL (4 payloads x 6 puntos)
+    Esperado: Sin 500, sin fugas, servidor vivo y clienteId con formato validado
+    Real: errores 5xx: 0; fugas: 0; clienteId con payload aceptado: 0; servidor vivo: True
+    Estado: SUPERADA
+[SX-09] Contaminacion de prototipo (__proto__)
+    Esperado: Ignorado; sin cambio de comportamiento
+    Real: POST 200; servidor vivo: True
+    Estado: SUPERADA
+[SX-10] Cuerpos extremos
+    Esperado: 413 o 400, sin caida del servicio (V-07)
+    Real: ; servidor vivo: True
+    Estado: SUPERADA
+[SX-11] Limite de peticiones en POST /solicitudes (61 seguidas)
+    Esperado: Respuestas 429 (no mide limites por cliente)
+    Real: 33 respuestas 429 de 61
+    Estado: SUPERADA
+[AU-22] Sin puertas traseras ni rutas de depuracion
+    Esperado: Ninguna ruta de administracion o configuracion expuesta
+    Real: Ninguna ruta comun de depuracion responde 200
+    Estado: SUPERADA
+[SX-24] Puertos expuestos (22, 80, 443, 3000, 5432, 5433)
+    Esperado: Solo 80 y 443 abiertos
+    Real: Abiertos: 80, 443
+    Estado: SUPERADA
+[AU-01] Registro entrega un token
+    Esperado: Token de al menos 22 caracteres, entregado una sola vez
+    Real: La API no emite ningun token
+    Estado: VULNERABLE
+[AU-02] Sin credenciales
+    Esperado: 401 en GET /clientes/:id, POST /clientes y GET /solicitudes
+    Real: GET cliente: 200; POST cliente: ; GET listado: 200
+    Estado: VULNERABLE
+[AU-03] Token invalido o esquema incorrecto
+    Esperado: 401 en las 4 variantes
+    Real: Codigos: 200, 200, 200, 200
+    Estado: VULNERABLE
+[AU-04] Acceso con tokens
+    Esperado: -
+    Real: La API no emite tokens (ver AU-01)
+    Estado: NO EJECUTADA
+[AU-05] Acceso con tokens
+    Esperado: -
+    Real: La API no emite tokens (ver AU-01)
+    Estado: NO EJECUTADA
+[AU-06] Acceso con tokens
+    Esperado: -
+    Real: La API no emite tokens (ver AU-01)
+    Estado: NO EJECUTADA
+[AU-07] Re-registro de un clienteId existente sin token
+    Esperado: 401/409; no sobrescribe ni emite otro token
+    Real: POST ; datos sobrescritos: False; token nuevo emitido: False
+    Estado: SUPERADA
+[AU-09] Listado global de solicitudes
+    Esperado: 401 sin credenciales, 403 con token de cliente, 200 sin coordenadas con clave de administrador
+    Real: Sin credenciales: 200 (expuso coordenadas: True); con token de cliente: 200
+    Estado: VULNERABLE
+[AU-13] Fuerza bruta de tokens (100 intentos)
+    Esperado: 429 o bloqueo temporal
+    Real: 0 respuestas 429 de 100
+    Estado: DEBILIDAD
+[AU-14] Mensajes uniformes (no enumeracion de clientes)
+    Esperado: Mismo codigo y cuerpo para cliente existente e inexistente
+    Real: Existente: 200; inexistente: 404
+    Estado: DEBILIDAD

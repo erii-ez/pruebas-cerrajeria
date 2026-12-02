@@ -1,0 +1,58 @@
+﻿Auditoria de seguridad (API) - 2026-12-01 22:40:16 - https://backend-cerrajeria.onrender.com
+[SEG-A1] Funcion protegida con identidad inexistente
+    Esperado: Rechazo (401/403/404)
+    Real: HTTP 404
+    Estado: SUPERADA
+[SEG-A2] Usuario B consulta datos del usuario A
+    Esperado: 401/403 (acceso denegado)
+    Real: HTTP 200 - devolvio nombre y telefono del usuario A sin credenciales
+    Estado: VULNERABLE
+[SEG-A3] Operacion restringida (listado global) sin privilegios
+    Esperado: 401/403
+    Real: HTTP 200 - listado global con 20 solicitudes (incluye latitud y longitud de varios clientes)
+    Estado: VULNERABLE
+[SEG-A5] Usuario B modifica los datos del usuario A
+    Esperado: 401/403 y datos sin cambios
+    Real: POST HTTP 200; telefono del usuario A tras la prueba: 4429999999
+    Estado: VULNERABLE
+[SEG-A4] Solicitud suplantando la identidad del usuario A
+    Esperado: 401/403 (no es su dispositivo)
+    Real: HTTP 201
+    Estado: VULNERABLE
+[SEG-C1] Canal HTTPS y rechazo/redireccion de HTTP
+    Esperado: Servicio por HTTPS; HTTP redirige o se rechaza
+    Real: Base con HTTPS; GET por HTTP -> codigo 301
+    Estado: SUPERADA
+[SEG-C2] Errores sin informacion interna
+    Esperado: Mensajes genericos, sin rutas, SQL ni trazas
+    Real: Codigos 400, 400, 404; fuga de informacion interna: False
+    Estado: SUPERADA
+[SEG-C3] Detalle de errores de proveedores en las respuestas
+    Esperado: Sin detalles internos
+    Real: Prueba no concluyente: no hay solicitudes con canal fallido (fuerza un fallo y repite)
+    Estado: NO EJECUTADA
+[SEG-C4] El servidor valida los datos (no depende de la interfaz)
+    Esperado: 400 con latitud 91 y telefono de 3 digitos
+    Real: latitud 91 -> 400; telefono 123 -> 400
+    Estado: SUPERADA
+[SEG-C5] Inyeccion SQL en parametros de consulta
+    Esperado: Sin registros ni errores de BD
+    Real: GET /solicitudes?clienteId=<payload> -> 0 registros; GET /clientes/<payload> -> 403
+    Estado: SUPERADA
+[SEG-C6] Limite de tamano del cuerpo (12 KB)
+    Esperado: Rechazo controlado (413/400)
+    Real: HTTP 500
+    Estado: DEBILIDAD
+[SEG-C7] Limitacion de peticiones (60 consecutivas)
+    Esperado: Algunas respuestas 429 (rate limiting)
+    Real: 0 respuestas 429 de 60
+    Estado: DEBILIDAD
+[SEG-C8] Cabeceras que revelan tecnologia
+    Esperado: Sin X-Powered-By
+    Real: Cabecera X-Powered-By: Express (revela la tecnologia)
+    Estado: DEBILIDAD
+[SEG-C9] Datos de texto libre sin sanitizar (URL en el nombre)
+    Esperado: Rechazo o limpieza del contenido
+    Real: HTTP 200 (el nombre viaja en el mensaje al cerrajero)
+    Estado: DEBILIDAD
+

@@ -1,0 +1,9 @@
+Pruebas de caja blanca (Node 20 o superior, sin instalar nada extra)
+
+1) Copia la carpeta tests/ dentro de backend-cerrajeria/.
+2) En package.json, dentro de "scripts", agrega:
+     "test": "node --test --experimental-test-coverage tests/"
+3) Ejecuta:  npm test
+   Muestra cada prueba y el reporte de cobertura (líneas, ramas y funciones).
+   Las pruebas marcadas TODO (V-01, V-02, V-03, V-07, V-08) son el comportamiento seguro que falta:
+   documentan las vulnerabilidades del informe y no hacen fallar la ejecución.

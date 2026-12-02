@@ -1,0 +1,68 @@
+﻿Caja negra - 2026-12-02 12:19:39 - https://backend-cerrajeria.onrender.com
+[CN-01] REQ-OP-01 | Registrar un cliente valido | esperado 200/201 | real 200 | APROBADO
+    Respuesta: {"clienteId":"CL-cajanegra","nombre":"Usuario Caja Negra","telefono":"4420000010","creadoEn":"2026-12-02T17:51:04.606Z","actualizadoEn":"2026-12-02T18:18:51.264Z","creado":false}
+[CN-02] REQ-OP-02 | Consultar el cliente y comparar los datos | esperado 200 | real 200 | APROBADO
+    Respuesta: {"clienteId":"CL-cajanegra","nombre":"Usuario Caja Negra","telefono":"4420000010","creadoEn":"2026-12-02T17:51:04.606Z","actualizadoEn":"2026-12-02T18:18:51.264Z"}
+[CN-03] REQ-OP-03 | Consultar un cliente inexistente | esperado 404 | real 404 | APROBADO
+    Respuesta: {"error":"cliente_no_encontrado"}
+[CN-04] REQ-VAL-01 | Nombre de 2 caracteres (bajo el limite) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["nombre debe tener entre 3 y 100 caracteres alfabéticos válidos"]}
+[CN-05] REQ-VAL-01 | Nombre de 3 caracteres (limite valido) | esperado 200/201 | real 200 | APROBADO
+    Respuesta: {"clienteId":"CL-cajanegra","nombre":"Ana","telefono":"4420000010","creadoEn":"2026-12-02T17:51:04.606Z","actualizadoEn":"2026-12-02T18:18:52.048Z","creado":false}
+[CN-06] REQ-VAL-01 | Nombre de 100 caracteres (limite valido) | esperado 200/201 | real 200 | APROBADO
+    Respuesta: {"clienteId":"CL-cajanegra","nombre":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","telefono":"4420000010","creadoEn":"2026-12-02T17:51:04.606Z","actualizadoEn":"2026-12-02T18:18:52.251Z","creado":false}
+[CN-07] REQ-VAL-01 | Nombre de 101 caracteres (sobre el limite) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["nombre debe tener entre 3 y 100 caracteres alfabéticos válidos"]}
+[CN-08] REQ-VAL-02 | Telefono de 9 digitos | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["telefono debe tener 10 dígitos"]}
+[CN-09] REQ-VAL-02 | Telefono de 10 digitos (valido) | esperado 200/201 | real 200 | APROBADO
+    Respuesta: {"clienteId":"CL-cajanegra","nombre":"Usuario Caja Negra","telefono":"4420000010","creadoEn":"2026-12-02T17:51:04.606Z","actualizadoEn":"2026-12-02T18:18:52.679Z","creado":false}
+[CN-10] REQ-VAL-02 | Telefono de 11 digitos | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["telefono debe tener 10 dígitos"]}
+[CN-11] REQ-VAL-02 | Telefono con letras | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["telefono debe tener 10 dígitos"]}
+[CN-12] REQ-VAL-02 | Telefono enviado como numero (tipo incorrecto) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["telefono debe tener 10 dígitos"]}
+[CN-13] REQ-VAL-03 | clienteId con caracteres especiales | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["clienteId es obligatorio (letras, números, guion; máx. 64 caracteres)"]}
+[CN-14] REQ-VAL-03 | Cuerpo vacio {} | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["clienteId es obligatorio (letras, números, guion; máx. 64 caracteres)","nombre debe tener entre 3 y 100 caracteres alfabéticos válidos","telefono debe tener 10 dígitos"]}
+[CN-15] REQ-VAL-03 | JSON mal formado | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"json_invalido"}
+[CN-16] REQ-VAL-04 | Latitud 91 (fuera de rango) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["latitud debe ser un número entre -90 y 90"]}
+[CN-17] REQ-VAL-04 | Latitud 90 (limite valido; paso la validacion) | esperado 404 | real 404 | APROBADO
+    Respuesta: {"error":"cliente_no_registrado"}
+[CN-18] REQ-VAL-04 | Latitud -90.0001 (fuera de rango) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["latitud debe ser un número entre -90 y 90"]}
+[CN-19] REQ-VAL-05 | Longitud 180 (limite valido; paso la validacion) | esperado 404 | real 404 | APROBADO
+    Respuesta: {"error":"cliente_no_registrado"}
+[CN-20] REQ-VAL-05 | Longitud 180.0001 (fuera de rango) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["longitud debe ser un número entre -180 y 180"]}
+[CN-21] REQ-VAL-04 | Latitud como texto (tipo incorrecto) | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["latitud debe ser un número entre -90 y 90"]}
+[CN-22] REQ-VAL-06 | Hora con formato invalido | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["hora debe ser una fecha ISO 8601 válida"]}
+[CN-23] REQ-VAL-06 | Hora ausente | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["hora debe ser una fecha ISO 8601 válida"]}
+[CN-24] REQ-VAL-07 | solicitudId que no es UUID | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"datos_invalidos","detalles":["solicitudId debe ser un UUID"]}
+[CN-25] REQ-ROL-01 | Cliente no registrado | esperado 404 | real 404 | APROBADO
+    Respuesta: {"error":"cliente_no_registrado"}
+[CN-26] REQ-ERR-01 | Solicitud inexistente (UUID valido) | esperado 404 | real 404 | APROBADO
+    Respuesta: {"error":"solicitud_no_encontrada"}
+[CN-27] REQ-ERR-01 | Identificador de solicitud mal formado | esperado 400 | real 400 | APROBADO
+    Respuesta: {"error":"solicitudId_invalido"}
+[CN-28] REQ-ERR-01 | Ruta inexistente | esperado 404 | real 404 | APROBADO
+    Respuesta: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /ruta-que-no-existe</pre>
+</body>
+</html>
+
+28 de 28 casos aprobados

@@ -1,0 +1,60 @@
+﻿Pruebas de transferencia (todo) - 2026-11-17 22:39:31
+[TC-01] Establecimiento de conexion: APROBADO - GET /health -> 200 en 269 ms
+[TC-02] Envio: registro de cliente: APROBADO - POST /clientes -> 200 en 585 ms (201 = nuevo, 200 = actualizado)
+[TC-03] Recepcion: consulta de cliente: APROBADO - GET /clientes/CL-prueba-tc -> 200 en 176 ms
+[TC-04] Integridad: cliente enviado = recibido: APROBADO - Enviado: Juan Pérez / 4421234567 | Recibido: Juan Pérez / 4421234567
+[TC-02] Envio: solicitud de auxilio: APROBADO - POST /solicitudes -> 201 en 1025 ms | llamada=simulado whatsapp=fallido
+[TC-04] Integridad: solicitud enviada = guardada: APROBADO - Sin campos perdidos ni alterados (id, cliente, latitud, longitud, hora)
+[TC-07] Cliente repetido no se duplica: APROBADO - POST /clientes repetido -> 200 (200 = actualizado, no creado)
+[TC-07] Solicitud repetida (mismo id): APROBADO - POST /solicitudes repetido -> 200, duplicada=True
+[TC-07] Una sola fila en la base de datos: APROBADO - Filas con el solicitudId 50d843af-ad08-497b-a8c5-b2a6dfb8c3da: 1
+[VAL-01] Latitud 91 rechazada: APROBADO - HTTP 400
+[VAL-02] Cliente no registrado rechazado: APROBADO - HTTP 404
+[VAL-03] Telefono invalido rechazado: APROBADO - HTTP 400
+[VAL-04] JSON mal formado rechazado: APROBADO - HTTP 400
+
+Pruebas de transferencia (todo) - 2026-11-17 22:50:26
+[TC-01] Establecimiento de conexion: APROBADO - GET /health -> 200 en 312 ms
+[TC-02] Envio: registro de cliente: APROBADO - POST /clientes -> 200 en 1065 ms (201 = nuevo, 200 = actualizado)
+[TC-03] Recepcion: consulta de cliente: APROBADO - GET /clientes/CL-prueba-tc -> 200 en 148 ms
+[TC-04] Integridad: cliente enviado = recibido: APROBADO - Enviado: Juan Pérez / 4421234567 | Recibido: Juan Pérez / 4421234567
+[TC-02] Envio: solicitud de auxilio: APROBADO - POST /solicitudes -> 201 en 1487 ms | llamada=simulado whatsapp=enviado
+[TC-04] Integridad: solicitud enviada = guardada: APROBADO - Sin campos perdidos ni alterados (id, cliente, latitud, longitud, hora)
+[TC-07] Cliente repetido no se duplica: APROBADO - POST /clientes repetido -> 200 (200 = actualizado, no creado)
+[TC-07] Solicitud repetida (mismo id): APROBADO - POST /solicitudes repetido -> 200, duplicada=True
+[TC-07] Una sola fila en la base de datos: APROBADO - Filas con el solicitudId 0c63ecd3-54c0-4cb6-a4bc-cc5f30dfd691: 1
+[VAL-01] Latitud 91 rechazada: APROBADO - HTTP 400
+[VAL-02] Cliente no registrado rechazado: APROBADO - HTTP 404
+[VAL-03] Telefono invalido rechazado: APROBADO - HTTP 400
+[VAL-04] JSON mal formado rechazado: APROBADO - HTTP 400
+
+Pruebas de transferencia (todo) - 2026-11-17 23:02:39
+[TC-01] Establecimiento de conexion: APROBADO - GET /health -> 200 en 444 ms
+[TC-02] Envio: registro de cliente: APROBADO - POST /clientes -> 200 en 1208 ms (201 = nuevo, 200 = actualizado)
+[TC-03] Recepcion: consulta de cliente: APROBADO - GET /clientes/CL-prueba-tc -> 200 en 177 ms
+[TC-04] Integridad: cliente enviado = recibido: APROBADO - Enviado: Juan Pérez / 4421234567 | Recibido: Juan Pérez / 4421234567
+[TC-02] Envio: solicitud de auxilio: APROBADO - POST /solicitudes -> 201 en 675 ms | llamada=simulado whatsapp=enviado
+[TC-04] Integridad: solicitud enviada = guardada: APROBADO - Sin campos perdidos ni alterados (id, cliente, latitud, longitud, hora)
+[TC-07] Cliente repetido no se duplica: APROBADO - POST /clientes repetido -> 200 (200 = actualizado, no creado)
+[TC-07] Solicitud repetida (mismo id): APROBADO - POST /solicitudes repetido -> 200, duplicada=True
+[TC-07] Una sola fila en la base de datos: APROBADO - Filas con el solicitudId a20f51f3-7053-4f90-abb7-bbe961e5d376: 1
+[VAL-01] Latitud 91 rechazada: APROBADO - HTTP 400
+[VAL-02] Cliente no registrado rechazado: APROBADO - HTTP 404
+[VAL-03] Telefono invalido rechazado: APROBADO - HTTP 400
+[VAL-04] JSON mal formado rechazado: APROBADO - HTTP 400
+
+Pruebas de transferencia (todo) - 2026-11-23 00:19:43
+[TC-01] Establecimiento de conexion: APROBADO - GET /health -> 200 en 342 ms
+[TC-02] Envio: registro de cliente: APROBADO - POST /clientes -> 200 en 675 ms (201 = nuevo, 200 = actualizado)
+[TC-03] Recepcion: consulta de cliente: APROBADO - GET /clientes/CL-prueba-tc -> 200 en 178 ms
+[TC-04] Integridad: cliente enviado = recibido: APROBADO - Enviado: Juan Pérez / 4421234567 | Recibido: Juan Pérez / 4421234567
+[TC-02] Envio: solicitud de auxilio: APROBADO - POST /solicitudes -> 201 en 2121 ms | llamada=simulado whatsapp=enviado
+[TC-04] Integridad: solicitud enviada = guardada: APROBADO - Sin campos perdidos ni alterados (id, cliente, latitud, longitud, hora)
+[TC-07] Cliente repetido no se duplica: APROBADO - POST /clientes repetido -> 200 (200 = actualizado, no creado)
+[TC-07] Solicitud repetida (mismo id): APROBADO - POST /solicitudes repetido -> 200, duplicada=True
+[TC-07] Una sola fila en la base de datos: APROBADO - Filas con el solicitudId 4e1e4a58-bc78-4bdb-a63f-4b1d675c1395: 1
+[VAL-01] Latitud 91 rechazada: APROBADO - HTTP 400
+[VAL-02] Cliente no registrado rechazado: APROBADO - HTTP 404
+[VAL-03] Telefono invalido rechazado: APROBADO - HTTP 400
+[VAL-04] JSON mal formado rechazado: APROBADO - HTTP 400
+
